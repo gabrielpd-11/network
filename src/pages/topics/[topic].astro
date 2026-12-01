@@ -1,0 +1,22 @@
+---
+import Base from '../../layouts/Base.astro';
+import Hero from '../../components/Hero.astro';
+import Section from '../../components/Section.astro';
+import CardGrid from '../../components/CardGrid.astro';
+import { topics } from '../../site';
+import { getNotes, toCard } from '../../lib/notes';
+
+export function getStaticPaths() {
+  return topics.map((t) => ({ params: { topic: t.slug }, props: { topic: t } }));
+}
+
+const { topic } = Astro.props;
+const notes = await getNotes(topic.slug);
+---
+
+<Base title={topic.title} description={topic.blurb}>
+  <Hero compact eyebrow="Topic" title={topic.title} lead={topic.blurb} />
+  <Section>
+    <CardGrid items={notes.map(toCard)} min={300} empty="No notes here yet — the first one is on its way." />
+  </Section>
+</Base>

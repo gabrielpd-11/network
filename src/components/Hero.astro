@@ -1,0 +1,61 @@
+---
+// Block: big page intro. Pass actions as [{ label, href, ghost? }].
+import { url } from '../lib/url';
+
+interface Props {
+  eyebrow?: string;
+  title: string;
+  lead?: string;
+  actions?: { label: string; href: string; ghost?: boolean }[];
+  compact?: boolean;
+}
+
+const { eyebrow, title, lead, actions = [], compact = false } = Astro.props;
+---
+
+<section class:list={['hero', { compact }]}>
+  <div class="container">
+    {eyebrow && <span class="eyebrow">{eyebrow}</span>}
+    <h1>{title}</h1>
+    {lead && <p class="lead">{lead}</p>}
+    <slot />
+    {
+      actions.length > 0 && (
+        <div class="actions">
+          {actions.map((a) => (
+            <a class:list={['btn', { ghost: a.ghost }]} href={url(a.href)}>
+              {a.label}
+            </a>
+          ))}
+        </div>
+      )
+    }
+  </div>
+</section>
+
+<style>
+  .hero {
+    padding: 5rem 0 3rem;
+  }
+
+  .hero.compact {
+    padding: 3.5rem 0 1.5rem;
+  }
+
+  h1 {
+    max-width: 20ch;
+  }
+
+  .lead {
+    font-size: 1.15rem;
+    color: var(--muted);
+    max-width: 60ch;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.75rem;
+  }
+</style>

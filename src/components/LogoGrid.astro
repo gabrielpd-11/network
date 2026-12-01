@@ -1,0 +1,64 @@
+---
+// Block: row of logo tiles linking out (used for "tools I use").
+import { url } from '../lib/url';
+
+interface Props {
+  items: { name: string; href: string; img: string }[];
+}
+
+const { items } = Astro.props;
+---
+
+<ul class="logos">
+  {
+    items.map((item) => (
+      <li>
+        <a href={item.href} target="_blank" rel="noopener" title={item.name}>
+          <img src={url(item.img)} alt={item.name} loading="lazy" />
+          <span>{item.name}</span>
+        </a>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .logos {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(200px, 100%), 1fr));
+    gap: 1rem;
+  }
+
+  a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1.25rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    color: var(--muted);
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: border-color 0.15s ease;
+  }
+
+  a:hover {
+    text-decoration: none;
+    border-color: var(--accent);
+    color: var(--text);
+  }
+
+  img {
+    width: 100%;
+    height: 72px;
+    object-fit: contain;
+    background: #fff; /* logos are made for white backgrounds */
+    border-radius: 8px;
+    padding: 8px;
+  }
+</style>

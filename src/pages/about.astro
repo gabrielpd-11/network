@@ -1,0 +1,77 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Section from '../components/Section.astro';
+import { socials } from '../site';
+
+const facts = [
+  { q: 'Where I’m from', a: 'Armamar, Portugal.' },
+  { q: 'What I do', a: 'Network engineer in a NOC, handling L1/L2/L3 issues.' },
+  { q: 'What I’m working towards', a: 'CCNP Enterprise (ENCOR & ENARSI), then data center and cybersecurity.' },
+  { q: 'Dream job', a: 'Designing and building networks, not just keeping them running.' },
+  { q: 'Off the clock', a: 'Swimming and driving.' },
+];
+---
+
+<Base title="About" description="About Gabriel Dias, network engineer.">
+  <Hero
+    compact
+    eyebrow="About"
+    title="Hi, I'm Gabriel."
+    lead="I fell in love with networking and security, and this site is how I keep my learning organised and share it."
+  />
+
+  <Section>
+    <dl class="facts">
+      {
+        facts.map((f) => (
+          <div>
+            <dt>{f.q}</dt>
+            <dd>{f.a}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </Section>
+
+  <Section title="Find me">
+    <div class="socials">
+      {socials.map((s) => <a class="btn ghost" href={s.href} target="_blank" rel="me noopener">{s.name}</a>)}
+    </div>
+  </Section>
+</Base>
+
+<style>
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
+    gap: 1rem;
+    margin: 0;
+  }
+
+  .facts div {
+    padding: 1.25rem 1.4rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+
+  dt {
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.35rem;
+  }
+
+  dd {
+    margin: 0;
+  }
+
+  .socials {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+</style>
