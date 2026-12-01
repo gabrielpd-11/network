@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Section from '../components/Section.astro';
+import CardGrid from '../components/CardGrid.astro';
+import LogoGrid from '../components/LogoGrid.astro';
+import Figure from '../components/Figure.astro';
+import { topics, tools } from '../site';
+import { getNotes, toCard } from '../lib/notes';
+
+const latest = (await getNotes()).slice(0, 6);
+---
+
+<Base>
+  <Hero
+    eyebrow="Network · Security · Open Source"
+    title="Notes from the lab and the study desk."
+    lead="I'm Gabriel, a network engineer working towards CCNP Enterprise (ENCOR & ENARSI). This is where I keep my study notes, lab write-ups and the tools I use, so they're easy to find for me and for you."
+    actions={[
+      { label: 'Browse notes', href: '/topics/networking' },
+      { label: 'About me', href: '/about', ghost: true },
+    ]}
+  />
+
+  <Section title="Topics">
+    <CardGrid items={topics.map((t) => ({ title: t.title, text: t.blurb, href: `/topics/${t.slug}` }))} />
+  </Section>
+
+  <Section title="Latest notes">
+    <CardGrid items={latest.map(toCard)} min={300} />
+  </Section>
+
+  <Section title="Tools I study with">
+    <LogoGrid items={tools} />
+  </Section>
+
+  <Section title="My home lab" intro="The topology I use to practise everything on this site.">
+    <Figure src="/imgs/mynet_img.png" alt="Home lab network topology diagram" />
+  </Section>
+</Base>

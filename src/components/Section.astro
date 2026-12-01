@@ -1,0 +1,38 @@
+---
+// Block: a titled section wrapper. Put any other block inside it.
+interface Props {
+  title?: string;
+  intro?: string;
+  id?: string;
+}
+
+const { title, intro, id } = Astro.props;
+---
+
+<section class="section" id={id}>
+  <div class="container">
+    {
+      (title || intro) && (
+        <header class="head">
+          {title && <h2>{title}</h2>}
+          {intro && <p class="muted">{intro}</p>}
+        </header>
+      )
+    }
+    <slot />
+  </div>
+</section>
+
+<style>
+  .section {
+    padding: 2.5rem 0;
+  }
+
+  .head {
+    margin-bottom: 1.5rem;
+  }
+
+  .head p {
+    max-width: 60ch;
+  }
+</style>

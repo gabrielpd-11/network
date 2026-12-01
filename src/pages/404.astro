@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+---
+
+<Base title="Not found">
+  <Hero
+    eyebrow="404"
+    title="This route has no next hop."
+    lead="The page you're looking for doesn't exist or has moved."
+    actions={[{ label: 'Back home', href: '/' }]}
+  />
+</Base>

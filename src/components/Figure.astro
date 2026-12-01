@@ -1,0 +1,38 @@
+---
+// Block: an image with an optional caption.
+import { url } from '../lib/url';
+
+interface Props {
+  src: string;
+  alt: string;
+  caption?: string;
+}
+
+const { src, alt, caption } = Astro.props;
+---
+
+<figure>
+  <img src={url(src)} alt={alt} loading="lazy" />
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
+
+<style>
+  figure {
+    margin: 0;
+    padding: 1rem;
+    background: #fff; /* diagrams are drawn on white */
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+
+  img {
+    margin-inline: auto;
+  }
+
+  figcaption {
+    margin-top: 0.75rem;
+    text-align: center;
+    font-size: 0.85rem;
+    color: #5b6270;
+  }
+</style>

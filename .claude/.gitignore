@@ -1,0 +1,9 @@
+# Keep shared Claude Code config (launch.json, settings.json, commands, agents)
+# in the repo; ignore everything that's personal or generated.
+worktrees/
+settings.local.json
+*.local.json
+*.local.md
+todos/
+shell-snapshots/
+statsig/
